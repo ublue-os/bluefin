@@ -1,0 +1,24 @@
+[Unit]
+Description=Clear the text consoles before the display manager stops
+Documentation=https://github.com/ublue-os/bluefin/issues/5214
+# Keys typed while GDM hands a VT over (between the boot splash and the
+# greeter on tty1, or right after pressing Enter at login on tty2) are echoed
+# into that VT's text buffer. Nothing shows it until logind switches the VT
+# back to text mode at logout or shutdown, which can put part of a password
+# on the screen. Wipe tty1-tty6 before that happens.
+# After= makes systemd stop this unit, and run ExecStop, before gdm stops.
+# The session-.scope.d and user@.service.d drop-ins order the user sessions
+# before this unit, so their teardown also waits for the clear.
+After=gdm.service display-manager.service
+ConditionPathExists=/dev/tty0
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/true
+ExecStop=-/usr/libexec/ublue-clear-vt
+# The script limits each tty write to 2 s; this is only a backstop.
+TimeoutStopSec=5s
+
+[Install]
+WantedBy=graphical.target
