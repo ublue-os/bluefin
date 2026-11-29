@@ -1,0 +1,15 @@
+#!/usr/bin/bash
+# Clear the text consoles tty1-tty6: home the cursor, clear the screen, and
+# clear the scrollback. Run by ublue-clear-vt.service when it stops.
+#
+# Each tty is written by its own process with its own time limit, so a tty
+# with suspended output (Ctrl+S, Scroll Lock) only costs 2 s and doesn't stop
+# the others from being cleared.
+
+for t in /dev/tty[1-6]; do
+    [[ -c "$t" ]] || continue
+    # shellcheck disable=SC2016 # $1 is expanded by the inner sh
+    timeout 2 sh -c 'printf "\033[H\033[2J\033[3J" > "$1"' sh "$t" &
+done
+wait
+exit 0

@@ -165,6 +165,7 @@ fi
 IMPORTANT_UNITS=(
     rpm-ostree-countme.timer
     tailscaled.service
+    ublue-clear-vt.service
     ublue-system-setup.service
     uupd.timer
   )
@@ -175,6 +176,9 @@ for unit in "${IMPORTANT_UNITS[@]}"; do
         exit 1
     fi
 done
+
+# ublue-clear-vt.service runs this when it stops
+test -x /usr/libexec/ublue-clear-vt
 
 # mcelog.service must be skipped, not failed, on CPUs mcelog does not support
 # (AMD family 0x10 and newer, Hygon). The drop-in asks "mcelog
