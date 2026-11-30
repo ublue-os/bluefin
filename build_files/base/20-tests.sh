@@ -164,6 +164,7 @@ fi
 
 IMPORTANT_UNITS=(
     flatpark-filter-copy.path
+    flatpark-metadata-sync.timer
     rpm-ostree-countme.timer
     tailscaled.service
     ublue-clear-vt.service
@@ -186,6 +187,11 @@ test -x /usr/libexec/ublue-clear-vt
 test -f /usr/lib/systemd/system/flatpark-filter-copy.service
 grep -qx 'Filter=/usr/share/flatpak/flatpark.filter' /usr/share/flatpak/remotes.d/flatpark.flatpakrepo
 test -f /usr/share/flatpak/flatpark.filter
+
+# flatpark-metadata-sync.timer starts this to sync the FlatPark remote metadata
+# as root, so Bazaar does not have to (its sandboxed UpdateRemote call fails)
+test -f /usr/lib/systemd/system/flatpark-metadata-sync.service
+flatpak remote-modify --help | grep -- '--update-metadata' >/dev/null
 
 # mcelog.service must be skipped, not failed, on CPUs mcelog does not support
 # (AMD family 0x10 and newer, Hygon). The drop-in asks "mcelog

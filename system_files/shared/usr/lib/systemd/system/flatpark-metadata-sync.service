@@ -1,0 +1,27 @@
+[Unit]
+Description=Sync FlatPark remote metadata so sandboxed app stores can refresh it
+Documentation=man:flatpak-remote-modify(1)
+# flatpak adds remotes.d remotes without the extra metadata from the remote
+# summary. FlatPark's summary carries xa.gpg-keys, so until it is synced every
+# client asks the system helper to UpdateRemote flatpark. From Bazaar's
+# sandbox that call fails (libflatpak hands the helper a summary file in the
+# sandbox's private /tmp) and Bazaar drops the remote. Running the update as
+# root stores xa.gpg-keys-hash, so clients stop calling UpdateRemote. It also
+# writes flatpak's own backup of the filter in repo/.
+# shortcut: drop when flatpak syncs metadata for remotes.d remotes, or the
+# system helper can read the summary a sandboxed client hands it
+ConditionPathExists=/var/lib/flatpak/repo/config
+ConditionPathExists=/usr/share/flatpak/remotes.d/flatpark.flatpakrepo
+Wants=network-online.target
+After=network-online.target flatpak-preinstall.service flatpark-filter-copy.service
+StartLimitIntervalSec=600
+StartLimitBurst=3
+
+[Service]
+Type=oneshot
+# Skip, don't fail, when the flatpark remote was removed or disabled.
+ExecCondition=/bin/sh -c '/usr/bin/flatpak remotes --system --columns=name | grep -qx flatpark'
+ExecStart=/usr/bin/flatpak remote-modify --system --update-metadata flatpark
+Restart=on-failure
+RestartSec=60
+TimeoutStartSec=5min
