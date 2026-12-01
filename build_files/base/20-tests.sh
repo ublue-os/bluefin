@@ -193,6 +193,14 @@ test -f /usr/share/flatpak/flatpark.filter
 test -f /usr/lib/systemd/system/flatpark-metadata-sync.service
 flatpak remote-modify --help | grep -- '--update-metadata' >/dev/null
 
+# luks-tpm2-autounlock (ujust toggle-tpm2) must bind the TPM2 enrollment to
+# PCR 7. An empty PCR set lets any OS booted on the machine unseal the key.
+grep -qF -- '--tpm2-pcrs=7 ' /usr/bin/luks-tpm2-autounlock
+if grep -qF -- "--tpm2-pcrs=''" /usr/bin/luks-tpm2-autounlock; then
+    echo "luks-tpm2-autounlock enrolls the TPM2 key with no PCRs"
+    exit 1
+fi
+
 # mcelog.service must be skipped, not failed, on CPUs mcelog does not support
 # (AMD family 0x10 and newer, Hygon). The drop-in asks "mcelog
 # --is-cpu-supported"; an unknown option also exits 1 and would skip it on
