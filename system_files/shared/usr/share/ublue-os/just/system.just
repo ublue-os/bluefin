@@ -69,7 +69,7 @@ dx-group:
 [group('System')]
 install-system-flatpaks $confirm="1" $dx_only="0":
     #!/usr/bin/env bash
-    if [[ "$(jq '."image-flavor"' /usr/share/ublue-os/image-info.json)" =~ dx ]] ; then
+    if [[ "$(jq -r '."image-name"' /usr/share/ublue-os/image-info.json)" =~ -dx ]] ; then
         ADD_DEVMODE="${ADD_DEVMODE:-1}"
     fi
     if [ "${ADD_DEVMODE:-0}" == "1" ] ; then
