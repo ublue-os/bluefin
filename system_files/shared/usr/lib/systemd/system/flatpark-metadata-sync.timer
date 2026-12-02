@@ -1,0 +1,10 @@
+[Unit]
+Description=Sync FlatPark remote metadata after boot
+
+[Timer]
+# A timer, not a boot target: a target waits for the oneshot units it wants,
+# so offline the retries would hold boot for minutes.
+OnBootSec=2min
+
+[Install]
+WantedBy=timers.target

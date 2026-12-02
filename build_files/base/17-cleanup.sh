@@ -20,6 +20,8 @@ fi
 systemctl enable brew-setup.service
 systemctl enable dconf-update.service
 systemctl enable flatpak-nuke-fedora.service
+systemctl enable flatpark-filter-copy.path
+systemctl enable flatpark-metadata-sync.timer
 systemctl enable input-remapper.service
 systemctl enable rpm-ostree-countme.service
 systemctl enable tailscaled.service
