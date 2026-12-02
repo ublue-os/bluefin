@@ -27,6 +27,12 @@ if [ "${EXIT_CODE}" == 1 ] ; then
   exit 0
 fi
 
+# PCR 7 (see below) records the Secure Boot state. With Secure Boot off it has
+# the same value whatever boots, so binding to it adds little protection.
+if ! mokutil --sb-state 2>/dev/null | grep -q "^SecureBoot enabled"; then
+  echo "Secure Boot does not appear to be enabled. The TPM2 binding (PCR 7) then adds little protection: without a PIN, any OS booted on this machine can unlock the disk."
+fi
+
 gum confirm "Would you like to set up a PIN?"
 EXIT_CODE="$?"
 SET_PIN_ARG=""
@@ -35,11 +41,32 @@ case "${EXIT_CODE}" in
     export SET_PIN_ARG="--tpm2-with-pin=yes"
     ;;
   1)
+    echo "No PIN: the disk will unlock automatically whenever this machine boots any OS trusted by its current Secure Boot setup, including other boot media signed with the same keys. Set a PIN to prevent that."
+    echo "Without a PIN, anyone at this computer can also edit the boot entry in the GRUB menu (for example to start a root shell) and the disk still unlocks."
+    gum confirm --default=false "Continue without a PIN?" || exit 0
     ;;
   *)
     exit 0
 esac
 
-if sudo systemd-cryptenroll --wipe-slot=tpm2 --tpm2-device=auto --tpm2-pcrs='' ${SET_PIN_ARG} "${CRYPT_DISK}" ; then
-  echo "TPM2 LUKS auto-unlock configured for next reboot."
+# Bind the enrollment to PCR 7 (Secure Boot policy). Bluefin boots through
+# shim + GRUB with a separate kernel and initrd, so there is no systemd-stub
+# signed PCR policy to fall back on: an empty PCR set would let any OS booted
+# on this machine ask the TPM for the key.
+#
+# PCR 7 limits unsealing to boot chains trusted by this machine's current
+# Secure Boot setup. It does not identify this particular OS install: live
+# or install media signed through the same shim/GRUB chain reproduce the
+# same PCR 7 value and can unseal the key unless a PIN is set. It also does
+# not cover the kernel command line, which can be edited in the GRUB menu;
+# only a PIN protects against that.
+#
+# PCR 7 does not change on kernel or initrd updates. It does change when
+# Secure Boot is toggled, the firmware certificate databases change, a MOK
+# is enrolled (e.g. `ujust enroll-secure-boot-key`), or shim's SBAT level
+# is updated. In that case the passphrase slot still works and re-running
+# this toggle re-enrolls.
+# shellcheck disable=SC2086
+if sudo systemd-cryptenroll --wipe-slot=tpm2 --tpm2-device=auto --tpm2-pcrs=7 ${SET_PIN_ARG} "${CRYPT_DISK}" ; then
+  echo "TPM2 LUKS auto-unlock configured for next reboot (bound to Secure Boot state, PCR 7)."
 fi
