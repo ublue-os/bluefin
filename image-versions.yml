@@ -6,7 +6,7 @@ images:
   - name: silverblue-main-44
     image: ghcr.io/ublue-os/silverblue-main
     tag: 44
-    digest: sha256:8f2fdc23be876463a54a7cf02bc478afd0e6133417af25e7b68713824abafcbe
+    digest: sha256:96c4e40f061e3646c09ccfa3a05e39a16bf73b81749b3bb2be7ffeda7294757e
   - name: silverblue-main-45
     image: ghcr.io/ublue-os/silverblue-main
     tag: 45
