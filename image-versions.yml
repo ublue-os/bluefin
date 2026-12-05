@@ -14,4 +14,4 @@ images:
   - name: brew
     image: ghcr.io/ublue-os/brew
     tag: latest
-    digest: sha256:5f432f48d8638406765feffbbb2f2f1e20c22a3e9e6d718605f40e67af18545c
+    digest: sha256:ccd8c4343f741d40c62e98e50e5fdddb4fe6bd11b63278e26d7dd71f141036aa
