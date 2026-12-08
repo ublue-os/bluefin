@@ -6,7 +6,7 @@ images:
   - name: silverblue-main-45
     image: ghcr.io/ublue-os/silverblue-main
     tag: 45
-    digest: sha256:b79dfcc1c7f067ebeac01d7d993374575407ed3ce41b9a8d76efd9956cfa6978
+    digest: sha256:c9a138ce4a71a5bb5d7df9f1de06485f5ed3df06b6ba228c01ccbe812eab5077
   - name: bluefin-wallpapers-gnome
     image: ghcr.io/ublue-os/bluefin-wallpapers-gnome
     tag: latest
