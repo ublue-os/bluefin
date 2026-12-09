@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 # SCRIPT VERSION
-GROUP_SETUP_VER=1
+GROUP_SETUP_VER=2
 GROUP_SETUP_VER_FILE="/etc/ublue/dx-groups"
 GROUP_SETUP_VER_RAN=$(cat "$GROUP_SETUP_VER_FILE")
 
@@ -28,11 +28,12 @@ append_group docker
 append_group incus-admin
 append_group libvirt
 
-wheelarray=($(getent group wheel | cut -d ":" -f 4 | tr ',' '\n'))
-for user in $wheelarray; do
-  usermod -aG docker $user
-  usermod -aG incus-admin $user
-  usermod -aG libvirt $user
+mapfile -t wheelarray < <(getent group wheel | cut -d ":" -f 4 | tr ',' '\n')
+for user in "${wheelarray[@]}"; do
+  [[ -n "$user" ]] || continue
+  usermod -aG docker "$user"
+  usermod -aG incus-admin "$user"
+  usermod -aG libvirt "$user"
 done
 
 # Prevent future executions
