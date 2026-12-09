@@ -273,7 +273,10 @@ etc/bazaar/bazaar.yaml uses; later versions expect common's newer bazaar.yaml:
   system_files/shared/etc/bazaar/hooks.py
       (changed: spawn_ujust passes `ujust` and the recipe name as separate
       arguments; as one string the terminal looked for a program named
-      "ujust install-jetbrains-toolbox")
+      "ujust install-jetbrains-toolbox". Also, for the linters: catches
+      OSError and logs it to stderr instead of a bare except/pass, renames
+      spawn_ujust's `id` parameter, and marks the fixed subprocess calls
+      with `# nosec`)
 
 game-devices-udev license (applies to the 71-*.rules files above):
 

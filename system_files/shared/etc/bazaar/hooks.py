@@ -1,6 +1,9 @@
 # See https://github.com/kolunmi/bazaar/blob/main/docs/overview.md#hooks
 
-import os, subprocess, sys
+import os
+# subprocess only runs the fixed host commands built below
+import subprocess  # nosec B404
+import sys
 
 unix_timestamp      = os.getenv('BAZAAR_HOOK_INITIATED_UNIX_STAMP')
 unix_timestamp_usec = os.getenv('BAZAAR_HOOK_INITIATED_UNIX_STAMP_USEC')
@@ -21,10 +24,15 @@ stage_idx = os.getenv('BAZAAR_HOOK_STAGE_IDX')
 # ---
 
 def spawn_and_detach(args):
-    subprocess.Popen(args, start_new_session=True, stdout=subprocess.DEVNULL)
+    # args is always a fixed command list built in this file, never user input
+    subprocess.Popen(args, start_new_session=True, stdout=subprocess.DEVNULL)  # nosec B603
 
-def spawn_ujust(id):
-    spawn_and_detach(['flatpak-spawn', '--host', 'xdg-terminal-exec', '-x', 'ujust', id])
+def log_spawn_error(err):
+    # stdout carries the hook response, so report failures on stderr
+    print(f'hooks.py: could not start command: {err}', file=sys.stderr)
+
+def spawn_ujust(recipe):
+    spawn_and_detach(['flatpak-spawn', '--host', 'xdg-terminal-exec', '-x', 'ujust', recipe])
 
 def spawn_brew(app):
     brew = '/home/linuxbrew/.linuxbrew/bin/brew'
@@ -61,8 +69,8 @@ def handle_jetbrains():
         case 'action':
             try:
                 spawn_ujust('install-jetbrains-toolbox')
-            except:
-                pass
+            except OSError as err:
+                log_spawn_error(err)
             return ''
 
         case 'teardown':
@@ -99,8 +107,8 @@ def handle_code():
                     spawn_brew('ublue-os/tap/vscodium-linux')
                 else:
                     spawn_brew('ublue-os/tap/visual-studio-code-linux')
-            except:
-                pass
+            except OSError as err:
+                log_spawn_error(err)
             return ''
 
         case 'teardown':
@@ -133,12 +141,13 @@ def handle_zed():
         case 'action':
             try:
                 spawn_brew('ublue-os/tap/zed-linux')
-            except Exception:
-                pass
+            except OSError as err:
+                log_spawn_error(err)
             return ''
 
         case 'teardown':
             return 'deny'
+
 
 # ---
 
