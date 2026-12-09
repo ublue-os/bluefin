@@ -68,6 +68,31 @@ if gum confirm --default=no "Would you like to pin to a specific build date?" ; 
   rebase_target="${base_image}:${selected_tag}"
 fi
 
+# Kernel modules in these images (the NVIDIA driver among them) are signed with
+# the ublue key, and so is the kernel in lts-hwe and gdx, which the CentOS shim
+# won't boot. With Secure Boot on, none of that loads until the key is enrolled
+# as a MOK. mokutil's --test-key exit code flipped in 0.7.3, so read its output.
+UBLUE_KEY="/etc/pki/akmods/certs/akmods-ublue.der"
+if [ -f "${UBLUE_KEY}" ] && command -v mokutil >/dev/null \
+  && mokutil --sb-state 2>/dev/null | grep -q "^SecureBoot enabled" \
+  && mokutil --test-key "${UBLUE_KEY}" 2>/dev/null | grep -q "is not enrolled" ; then
+  echo "Secure Boot is on and the ublue signing key is not enrolled."
+  if [ "${LTS_MODE}" == "1" ] \
+    && { grep -q -e "gdx" <<< "${IMAGE_NAME}" || grep -q -e "hwe" <<< "${rebase_target##*:}" ; } ; then
+    echo "${rebase_target} uses a kernel signed with that key, so it will not boot"
+    echo "(\"bad shim signature\") until the key is enrolled."
+  else
+    echo "${rebase_target} ships kernel modules signed with that key, such as the"
+    echo "NVIDIA driver, and they will not load until the key is enrolled."
+  fi
+  echo "Your current image stays in the boot menu either way."
+  if gum confirm "Queue the key for enrollment now (ujust enroll-secure-boot-key)?" ; then
+    ujust enroll-secure-boot-key || exit 1
+  else
+    gum confirm --default=no "Rebase without enrolling the key?" || exit 1
+  fi
+fi
+
 gum confirm "Confirm rebase to ${rebase_target}?" || exit 1
 
 if grep -q "^LockLayering=true" /etc/rpm-ostreed.conf; then

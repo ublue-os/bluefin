@@ -36,6 +36,11 @@ Changed in this repository after vendoring:
     off, says (in the comment and the no-PIN warning) that editing the GRUB
     boot entry still unlocks the disk without a PIN, and asks "Continue
     without a PIN?" (default No).
+  - usr/bin/ublue-rollback-helper: before rebasing with Secure Boot on,
+    checks whether the ublue key is enrolled or queued (`mokutil --test-key`).
+    If not, it explains that the target's kernel modules (or, for an lts-hwe
+    or gdx target, the kernel itself) won't load until it is, and offers to
+    run `ujust enroll-secure-boot-key` or to rebase anyway (default No).
 
 Source of each file (common = projectbluefin/common at the commit above):
 
