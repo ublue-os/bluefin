@@ -36,6 +36,14 @@ Changed in this repository after vendoring:
     off, says (in the comment and the no-PIN warning) that editing the GRUB
     boot entry still unlocks the disk without a PIN, and asks "Continue
     without a PIN?" (default No).
+  - Added after vendoring, from common bed782a (system_files/bluefin, which
+    the original vendoring didn't take): usr/libexec/bluefin-dynamic-wallpaper,
+    usr/libexec/get-geoclue-latitude,
+    usr/lib/systemd/user/bluefin-dynamic-wallpaper.{service,timer} and
+    usr/share/ublue-os/user-setup.hooks.d/20-dynamic-wallpaper.sh. The hook
+    uses this repository's version-script gate instead of common's
+    version-script-check/version-script-commit pair, which this libsetup.sh
+    doesn't have yet.
 
 Source of each file (common = projectbluefin/common at the commit above):
 
