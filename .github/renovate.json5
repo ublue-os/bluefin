@@ -86,7 +86,7 @@
     },
     {
       "matchDepTypes": ["gnome-extension"],
-      "matchPackageNames": ["micheleg/dash-to-dock"],
+      "matchPackageNames": ["ubuntu/dash-to-dock"],
       "versioning": "regex:^extensions\\.gnome\\.org-v(?<major>\\d+)$"
     },
     {
