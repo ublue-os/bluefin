@@ -8,6 +8,24 @@ GROUP_SETUP_VER_RAN=$(cat "$GROUP_SETUP_VER_FILE")
 # make the directory if it doesn't exist
 mkdir -p /etc/ublue
 
+# Give root a subordinate ID range so incus can run unprivileged containers.
+# The range starts above SUB_UID_MAX/SUB_GID_MAX (600100000), so it never
+# overlaps the ranges useradd hands out to users.
+# Runs on every boot so existing installs get it after an update.
+add_root_subids() {
+  local file="$1" flag="$2" start=1000000000 count=1000000000
+  grep -qs "^root:" "$file" && return 0
+  if awk -F: -v s="$start" -v e="$((start + count))" \
+    '$2 < e && $2 + $3 > s { found = 1 } END { exit !found }' "$file" 2>/dev/null; then
+    echo "$file already uses part of the range for root, not adding one"
+    return 0
+  fi
+  echo "Adding root:$start:$count to $file"
+  usermod "$flag" "$start-$((start + count - 1))" root
+}
+add_root_subids /etc/subuid --add-subuids
+add_root_subids /etc/subgid --add-subgids
+
 # Run script if updated
 if [[ -f $GROUP_SETUP_VER_FILE && "$GROUP_SETUP_VER" = "$GROUP_SETUP_VER_RAN" ]]; then
   echo "Group setup has already run. Exiting..."
