@@ -28,9 +28,8 @@ This document provides essential information for coding agents working with the 
   - `dx/` - Developer experience build scripts
   - `shared/` - Common build utilities and helper scripts
 - `.github/workflows/` - Comprehensive CI/CD pipelines
-- `just/` - Additional Just recipes for apps and system management
-- `brew/` - Homebrew Brewfile definitions for various tool collections
-- `flatpaks/` - Flatpak application lists (system-flatpaks.list, system-flatpaks-dx.list)
+- `system_files/shared/usr/share/ublue-os/just/` - `ujust` recipes for apps and system management
+- `system_files/shared/usr/share/ublue-os/homebrew/` - Brewfiles for tool collections and the default Flatpaks (system-flatpaks.Brewfile, system-dx-flatpaks.Brewfile)
 
 ### Architecture
 - **Two Build Targets**: `base` (regular users) and `dx` (developer experience)
@@ -326,15 +325,14 @@ Scripts in `build_files/base/` execute in numerical order:
 2. `03-install-kernel-akmods.sh` - Installs kernel and akmod packages
 3. `04-packages.sh` - Installs Fedora and COPR packages
 4. `05-override-install.sh` - Overrides base image packages
-5. `08-firmware.sh` - Firmware configurations
-6. `17-cleanup.sh` - Cleanup operations
-7. `18-workarounds.sh` - Temporary fixes/workarounds
-8. `19-initramfs.sh` - Regenerates initramfs
+5. `17-cleanup.sh` - Cleanup operations
+6. `18-workarounds.sh` - Temporary fixes/workarounds
+7. `19-initramfs.sh` - Regenerates initramfs
 
 ### Additional Recipe Collections
-- `just/bluefin-apps.just` - User-facing app management recipes
-- `just/bluefin-system.just` - System management recipes
-- `brew/*.Brewfile` - Homebrew package collections (ai, cli, fonts, k8s)
+- `system_files/shared/usr/share/ublue-os/just/apps.just` - User-facing app management recipes
+- `system_files/shared/usr/share/ublue-os/just/system.just` - System management recipes
+- `system_files/shared/usr/share/ublue-os/homebrew/*.Brewfile` - Homebrew package collections (ai-tools, cli, fonts, k8s-tools, ...)
 
 ## Development Guidelines
 
