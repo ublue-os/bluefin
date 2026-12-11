@@ -29,7 +29,7 @@ RUN mkdir -p /out/usr/share/backgrounds/bluefin && \
 # projectbluefin/common's Containerfile.
 FROM ghcr.io/sigstore/cosign/cosign:v3.1.6@sha256:7d08ec40d6f6fd9ced81a498c367ee6d4dd90d73218f58a791f78661bdbef769 AS cosign
 FROM ${BASE_IMAGE}:${FEDORA_MAJOR_VERSION}@${BASE_IMAGE_SHA} AS chairlift
-ARG CHAIRLIFT_RELEASE=v26.11.8
+ARG CHAIRLIFT_RELEASE=v26.12.6
 ARG TARGETARCH
 COPY --from=cosign /ko-app/cosign /usr/local/bin/cosign
 RUN set -eu; \
