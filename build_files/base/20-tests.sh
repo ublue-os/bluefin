@@ -125,6 +125,7 @@ IMPORTANT_PACKAGES=(
     gdm
     systemd
     tailscale
+    toolbox
     uupd
     wireplumber
     zsh
