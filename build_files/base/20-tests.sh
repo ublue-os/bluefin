@@ -211,4 +211,20 @@ if rpm -q mcelog >/dev/null; then
     mcelog --help 2>&1 | grep -- '--is-cpu-supported' >/dev/null
 fi
 
+# Dirty Wrap (CVE-2026-145930) stopgap: modprobe must refuse the tls module
+# until the image ships a kernel with the fix. modprobe -c shows the rules in
+# effect, so a same-name dirtywrap.conf that masks this one fails here too.
+test -f /usr/lib/modprobe.d/dirtywrap.conf
+modprobe -c | grep -x 'install tls /bin/false' >/dev/null
+# The rule must also be in every initramfs in the image (19-initramfs.sh
+# builds them): a NIC driver the initramfs loads would otherwise bring tls in
+# before it applies. Every one found must have it, and there must be one.
+initramfs_found=0
+for img in /usr/lib/modules/*/initramfs.img; do
+    [[ -e "$img" ]] || continue
+    initramfs_found=1
+    lsinitrd -f usr/lib/modprobe.d/dirtywrap.conf "$img" | grep -x 'install tls /bin/false' >/dev/null
+done
+test "$initramfs_found" -eq 1
+
 echo "::endgroup::"
