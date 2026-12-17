@@ -614,7 +614,7 @@ fedora_version image="bluefin" tag="latest" flavor="main" $kernel_pin="":
             # CoreOS does not uses cosign
             retry skopeo inspect --retry-times 3 docker://quay.io/fedora/fedora-coreos:stable > /tmp/manifest.json
         else
-            retry skopeo inspect --retry-times 3 docker://ghcr.io/ublue-os/base-main:"{{ tag }}" > /tmp/manifest.json
+            retry skopeo inspect --retry-times 3 docker://ghcr.io/ublue-os/silverblue-main:"{{ tag }}" > /tmp/manifest.json
         fi
     fi
     fedora_version=$(jq -r '.Labels["org.opencontainers.image.version"]' < /tmp/manifest.json | grep -oP '^[0-9]+')
