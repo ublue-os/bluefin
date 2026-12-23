@@ -338,6 +338,7 @@ rows:
           appids:
             - com.valvesoftware.Steam
             - com.heroicgameslauncher.hgl
+            - app.irori.Irori
             - com.discordapp.Discord
             - net.lutris.Lutris
             - com.vysp3r.ProtonPlus
