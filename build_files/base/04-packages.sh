@@ -82,7 +82,6 @@ FEDORA_PACKAGES=(
     sssd-nfs-idmap
     switcheroo-control
     tmux
-    toolbox
     usbip
     usbmuxd
     waypipe
