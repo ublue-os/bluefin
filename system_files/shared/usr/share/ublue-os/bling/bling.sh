@@ -26,7 +26,7 @@ fi
 
 # bat for cat
 if [ "$(command -v bat)" ]; then
-    alias cat='bat --style=plain --pager=never'
+    alias cat='bat --style=plain --paging=never'
 fi
 
 # set ATUIN_INIT_FLAGS in your ~/.bashrc before ublue-bling is sourced.
