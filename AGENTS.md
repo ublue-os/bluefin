@@ -24,7 +24,7 @@ This document provides essential information for coding agents working with the 
 ### Key Directories
 - `system_files/` (74MB) - User-space files, configurations, fonts, themes
 - `build_files/` - Build scripts organized as base/, dx/, shared/
-  - `base/` - Base image build scripts (00-image-info.sh through 19-initramfs.sh)
+  - `base/` - Base image build scripts (00-image-info.sh through 20-tests.sh)
   - `dx/` - Developer experience build scripts
   - `shared/` - Common build utilities and helper scripts
 - `.github/workflows/` - Comprehensive CI/CD pipelines
@@ -328,8 +328,10 @@ Scripts in `build_files/base/` execute in numerical order:
 5. `17-cleanup.sh` - Cleanup operations
 6. `18-workarounds.sh` - Temporary fixes/workarounds
 7. `19-initramfs.sh` - Regenerates initramfs
+8. `20-tests.sh` - Checks the finished image
 
 ### Additional Recipe Collections
+
 - `system_files/shared/usr/share/ublue-os/just/apps.just` - User-facing app management recipes
 - `system_files/shared/usr/share/ublue-os/just/system.just` - System management recipes
 - `system_files/shared/usr/share/ublue-os/homebrew/*.Brewfile` - Homebrew package collections (ai-tools, cli, fonts, k8s-tools, ...)
