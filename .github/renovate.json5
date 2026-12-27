@@ -96,9 +96,14 @@
     // The ChairLift GUI comes from the projectbluefin/tap cask, which is
     // usually updated within a day of a release. Wait so the image does not
     // ship a helper newer than the GUI users can install, and review by hand.
+    // Skip the renovate/stability-days status: runs abort at the point where
+    // it is set on this branch ("Repository has changed during renovation"),
+    // so later branches such as the GNOME extension tag bumps never get
+    // created. The age filter still applies without the status.
     {
       "matchDepNames": ["projectbluefin/chairlift"],
       "minimumReleaseAge": "2 days",
+      "statusCheckWhen": {"minimumReleaseAge": "never"},
       "automerge": false
     }
   ]
