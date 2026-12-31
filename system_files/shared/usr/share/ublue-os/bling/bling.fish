@@ -27,7 +27,7 @@ if status is-interactive
 
     # bat for cat
     if type -q bat
-        __bling_abbr cat 'bat --style=plain --pager=never'
+        __bling_abbr cat 'bat --style=plain --paging=never'
     end
 
     type -q direnv; and direnv hook fish | source    
