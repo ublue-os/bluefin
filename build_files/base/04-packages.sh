@@ -65,6 +65,7 @@ FEDORA_PACKAGES=(
     oddjob-mkhomedir
     opendyslexic-fonts
     openssh-askpass
+    papers-thumbnailer
     powerstat
     powertop
     printer-driver-brlaser

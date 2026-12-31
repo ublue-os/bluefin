@@ -119,6 +119,7 @@ IMPORTANT_PACKAGES=(
     fish
     flatpak
     mutter
+    papers-thumbnailer
     pipewire
     gnome-shell
     ptyxis
